@@ -1,0 +1,25 @@
+.app-loading__hero {
+  height: min(78svh, 720px);
+  border-radius: 0;
+}
+.app-loading__lines {
+  display: grid;
+  gap: 1rem;
+  padding-block: 3rem;
+}
+
+.app-error {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 100svh;
+  padding: var(--gutter);
+  text-align: center;
+}
+.app-error h1 {
+  font-size: var(--fs-h2);
+}
+.app-error p {
+  color: var(--text-muted);
+}

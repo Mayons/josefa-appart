@@ -1,0 +1,59 @@
+/* Josefa Appart — design tokens. Components use these, never raw values. */
+:root {
+  /* Brand palette */
+  --forest-900: #243d35; /* deep forest */
+  --forest-700: #526b58; /* forest green */
+  --sage-400: #a8b59b; /* soft sage */
+  --sand-300: #d9c8af; /* warm sand */
+  --cream-100: #f5f1e8; /* warm cream */
+  --white: #ffffff;
+  --ink: #1d2a25; /* body text on light (≈ 13:1 on cream) */
+  --ink-soft: #4b5a53; /* secondary text (≈ 6.6:1 on cream) */
+  --sand-700: #8a6f4b; /* accent text on light (≈ 4.6:1 on cream) */
+  --whatsapp: #1f7a4d; /* darker than brand green for 4.5:1 with white text */
+
+  /* Semantic */
+  --bg: var(--cream-100);
+  --surface: var(--white);
+  --surface-sand: #ece3d3;
+  --text: var(--ink);
+  --text-muted: var(--ink-soft);
+  --text-on-dark: var(--cream-100);
+  --text-on-dark-muted: #c9d1c4;
+  --accent: var(--forest-700);
+  --line: rgba(36, 61, 53, 0.14);
+  --line-strong: rgba(36, 61, 53, 0.28);
+  --focus: #2f6b55;
+  --error: #9b3b2f;
+  --success: #2f6b4a;
+
+  /* Type */
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: clamp(1.06rem, 0.98rem + 0.3vw, 1.2rem);
+  --fs-h3: clamp(1.3rem, 1.1rem + 0.7vw, 1.6rem);
+  --fs-h2: clamp(2rem, 1.45rem + 2.2vw, 3.25rem);
+  --fs-h1: clamp(2.6rem, 1.6rem + 4.6vw, 5.4rem);
+  --lh-tight: 1.08;
+  --lh-body: 1.65;
+  --tracking-eyebrow: 0.18em;
+
+  /* Space & layout */
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --section-y: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --max: 1240px;
+  --max-text: 38rem;
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --header-h: 68px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 220ms;
+
+  color-scheme: light;
+}

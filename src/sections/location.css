@@ -1,0 +1,120 @@
+.location__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(2rem, 1rem + 4vw, 6rem);
+  align-items: start;
+}
+.location__grid .section-head {
+  margin-bottom: 1rem;
+}
+
+.location__recs {
+  margin-top: 2.5rem;
+}
+.location__recs h3 {
+  margin-bottom: 1rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--sand-700);
+}
+.location__recs ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.location__recs li {
+  display: grid;
+  gap: 0.15rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+.location__rec-cat {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.location__rec-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+.location__rec-desc {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.location__map {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-sand);
+}
+.location__map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.location__map-placeholder {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  height: 100%;
+  padding: 2rem;
+  text-align: center;
+  background: linear-gradient(160deg, #e8dfcf, #d9cfbd);
+}
+.location__map-placeholder p {
+  position: relative;
+  max-width: 22rem;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+.location__map-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.location__map-art path {
+  fill: none;
+  stroke: rgba(36, 61, 53, 0.16);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.location__pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--forest-900);
+  color: var(--cream-100);
+  box-shadow: 0 0 0 10px rgba(36, 61, 53, 0.12);
+}
+.location__map-placeholder .btn {
+  position: relative;
+}
+
+@media (max-width: 900px) {
+  .location__grid {
+    grid-template-columns: 1fr;
+  }
+  .location__map {
+    position: static;
+    aspect-ratio: 4 / 3;
+  }
+}
+@media (max-width: 560px) {
+  .location__recs ul {
+    grid-template-columns: 1fr;
+  }
+}

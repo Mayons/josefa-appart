@@ -1,0 +1,308 @@
+.booking__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2.5rem, 1.5rem + 4vw, 6rem);
+  align-items: start;
+}
+
+.booking__intro {
+  display: grid;
+  gap: 1rem;
+}
+.booking__intro h2 {
+  font-size: var(--fs-h2);
+  font-weight: 300;
+}
+.booking__intro > p {
+  max-width: 30rem;
+  color: var(--text-on-dark-muted);
+  font-size: var(--fs-lg);
+}
+
+.booking__channels {
+  display: grid;
+  margin-top: 1.5rem;
+  border-top: 1px solid rgba(245, 241, 232, 0.2);
+}
+.channel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'num body' '. cta';
+  gap: 0.35rem 1.25rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid rgba(245, 241, 232, 0.2);
+  color: var(--cream-100);
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease);
+}
+a.channel:hover .channel__label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.channel__number {
+  grid-area: num;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--sage-400);
+  padding-top: 0.3rem;
+}
+.channel__body {
+  grid-area: body;
+  display: grid;
+  gap: 0.2rem;
+}
+.channel__label {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+}
+.channel__desc {
+  font-size: var(--fs-sm);
+  color: var(--text-on-dark-muted);
+}
+.channel__cta {
+  grid-area: cta;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sand-300);
+}
+.channel--disabled {
+  opacity: 0.75;
+}
+.channel--disabled .channel__cta {
+  color: var(--text-on-dark-muted);
+}
+
+/* Request card */
+.booking__request {
+  padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  border-radius: var(--radius-lg);
+  background: var(--cream-100);
+  color: var(--text);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45);
+}
+.booking__request :focus-visible {
+  outline-color: var(--focus);
+}
+.booking__request .placeholder-tag {
+  border-color: var(--sand-700);
+  color: var(--sand-700);
+  background: transparent;
+}
+.booking__request-title {
+  font-size: var(--fs-h3);
+}
+.booking__request-lead {
+  margin: 0.35rem 0 1.5rem;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.booking-panel {
+  display: grid;
+  gap: 1rem;
+}
+.booking-panel__feedback:empty {
+  display: none;
+}
+.booking-result {
+  display: grid;
+  gap: 0.75rem;
+}
+.notice__fine {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.booking-panel__wa {
+  margin-top: 0.75rem;
+  min-height: 44px;
+}
+
+/* Forms */
+.stay-form,
+.contact-form {
+  display: grid;
+  gap: 1rem;
+}
+.stay-form__dates,
+.contact-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.contact-form {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.contact-form h3 {
+  font-size: 1.3rem;
+}
+.contact-form__fine {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.field label,
+.field__label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.field__optional {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font-size: 1rem; /* ≥16px: no zoom on iOS */
+  transition: border-color var(--dur) var(--ease);
+}
+.field input[type='date'] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+}
+.field input:hover,
+.field textarea:hover {
+  border-color: var(--forest-700);
+}
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
+  border-color: var(--focus);
+}
+.field [aria-invalid='true'] {
+  border-color: var(--error);
+}
+.field textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+.field__error {
+  font-size: var(--fs-xs);
+  color: var(--error);
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr) 50px;
+  align-items: center;
+  min-height: 50px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+}
+.stepper button {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--forest-900);
+  cursor: pointer;
+}
+.stepper button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.stepper output {
+  text-align: center;
+}
+
+.check {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.1rem;
+  accent-color: var(--forest-900);
+}
+
+.booking-done {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  color: var(--forest-900);
+}
+.booking-done h3 {
+  font-size: var(--fs-h3);
+}
+.booking-done p {
+  color: var(--text-muted);
+}
+.booking-done dl {
+  display: grid;
+  width: 100%;
+  margin: 0.5rem 0 0;
+  border-top: 1px solid var(--line);
+}
+.booking-done dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-sm);
+}
+.booking-done dt {
+  color: var(--text-muted);
+}
+.booking-done dd {
+  margin: 0;
+  text-align: right;
+}
+.mono {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 0.04em;
+}
+
+.spin {
+  animation: spin 900ms linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 960px) {
+  .booking__grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 420px) {
+  .contact-form__row {
+    grid-template-columns: 1fr;
+  }
+}

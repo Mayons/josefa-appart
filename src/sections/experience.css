@@ -1,0 +1,68 @@
+.experience__head {
+  display: grid;
+  gap: 1rem;
+  max-width: 46rem;
+  margin-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+}
+.experience__head h2 {
+  font-size: var(--fs-h2);
+  font-weight: 300;
+}
+.experience__head p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.55rem);
+  font-weight: 300;
+  color: var(--sand-300);
+}
+
+.experience__moments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.moment {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+.moment:nth-child(2) {
+  margin-top: clamp(0rem, -2rem + 6vw, 4rem);
+}
+.moment__media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  margin-bottom: 0.75rem;
+}
+.moment__number {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.1em;
+  color: var(--sage-400);
+}
+.moment h3 {
+  font-size: var(--fs-h3);
+  font-weight: 400;
+}
+.moment p {
+  color: var(--text-on-dark-muted);
+  max-width: 24rem;
+}
+
+@media (max-width: 860px) {
+  .experience__moments {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .moment:nth-child(2) {
+    margin-top: 0;
+  }
+  .moment__media img {
+    aspect-ratio: 3 / 2;
+  }
+}
