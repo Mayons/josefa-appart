@@ -17,7 +17,7 @@ export function validateContact(v: { name: string; email: string; consent: boole
 }
 
 export function ContactForm({ query, submitting, error, onSubmit }: { query: StayQuery; submitting: boolean; error?: string; onSubmit: (input: BookingRequestInput) => void }) {
-  const [v, setV] = useState({ name: '', email: '', phone: '', message: '', consent: false });
+  const [v, setV] = useState({ name: '', email: '', phone: '', message: '', consent: false, website: '' });
   const [errors, setErrors] = useState<Errors>({});
   const id = useId();
   const firstField = useRef<HTMLInputElement>(null);
@@ -43,6 +43,7 @@ export function ContactForm({ query, submitting, error, onSubmit }: { query: Sta
           phone: v.phone.trim() || undefined,
           message: v.message.trim() || undefined,
           consent: true,
+          ...(v.website ? { website: v.website } : {}),
         });
       }}
     >
@@ -70,6 +71,11 @@ export function ContactForm({ query, submitting, error, onSubmit }: { query: Sta
           Mensaje <span className="field__optional">(opcional)</span>
         </label>
         <textarea id={`${id}-msg`} rows={3} maxLength={1000} value={v.message} onChange={(e) => set('message', e.target.value)} placeholder="Horario estimado de llegada, motivo del viaje, pedidos especiales…" />
+      </div>
+      {/* Honeypot: invisible to people and assistive tech; bots that fill every field get filtered by Lita. */}
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor={`${id}-website`}>Sitio web</label>
+        <input id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" value={v.website} onChange={(e) => set('website', e.target.value)} />
       </div>
       <label className="check">
         <input type="checkbox" checked={v.consent} onChange={(e) => set('consent', e.target.checked)} aria-invalid={Boolean(errors.consent)} aria-describedby={errors.consent ? `${id}-c-e` : undefined} />

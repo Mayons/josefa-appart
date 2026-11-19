@@ -91,3 +91,34 @@ describe('lita provider', () => {
     expect(plainText('## Hola\n**Llaves** en [portería](https://x)')).toBe('Hola\nLlaves en portería');
   });
 });
+
+describe('lita provider: CMS integration', () => {
+  const site = { ...mapLegacy(legacy), meta: { preview: true, publishedAt: null } };
+
+  it('requests the draft with a preview token and never falls back to other content', async () => {
+    const calls: string[] = [];
+    const ok = createLitaProvider({ baseUrl: 'https://lita.test/api', slug: 'josefa', previewToken: '123.sig', fetchImpl: (async (url: string) => { calls.push(url); return new Response(JSON.stringify(site)); }) as typeof fetch });
+    await expect(ok.getSite()).resolves.toMatchObject({ meta: { preview: true } });
+    expect(calls).toEqual(['https://lita.test/api/public/properties/josefa/site?preview=123.sig']);
+
+    calls.length = 0;
+    const expired = createLitaProvider({ baseUrl: 'https://lita.test/api', slug: 'josefa', previewToken: 'old', fetchImpl: (async (url: string) => { calls.push(url); return new Response('', { status: 404 }); }) as typeof fetch });
+    await expect(expired.getSite()).rejects.toBeInstanceOf(PropertyApiError);
+    expect(calls).toHaveLength(1);
+  });
+
+  it('sends the Idempotency-Key header and surfaces 422 messages', async () => {
+    let headers: Headers | undefined;
+    const api = createLitaProvider({
+      baseUrl: 'https://lita.test/api', slug: 'josefa',
+      fetchImpl: (async (_url: string, init?: RequestInit) => {
+        headers = new Headers(init?.headers);
+        return new Response(JSON.stringify({ message: 'Esas fechas ya no están disponibles.' }), { status: 422 });
+      }) as typeof fetch,
+    });
+    const err = await api.createBookingRequest({ checkIn: '2026-12-01', checkOut: '2026-12-04', guests: 2, name: 'Ana', email: 'a@b.co', consent: true }, { idempotencyKey: 'abc-123-key' }).catch((e) => e);
+    expect(headers?.get('Idempotency-Key')).toBe('abc-123-key');
+    expect(headers?.get('Content-Type')).toBe('application/json');
+    expect(err).toMatchObject({ code: 'validation', message: 'Esas fechas ya no están disponibles.' });
+  });
+});

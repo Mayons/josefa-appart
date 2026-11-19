@@ -23,6 +23,8 @@ export interface ImageAsset extends Sourced {
   alt: string;
   caption?: string;
   credit?: string;
+  /** Focal point in percent: where crops stay centered (set by the host in Lita). */
+  focal?: { x: number; y: number };
 }
 
 export type GalleryCategory = 'living' | 'bedroom' | 'kitchen' | 'bathroom' | 'exterior' | 'details';
@@ -95,6 +97,15 @@ export interface BookingChannel extends Sourced {
   url?: string;
 }
 
+export interface Cta {
+  label: string;
+  /** In-page anchor (#reservar) or absolute https URL. */
+  href: string;
+}
+
+/** Sections the host can switch off in Lita (hero and intro are always shown). */
+export type SectionKey = 'gallery' | 'amenities' | 'experience' | 'services' | 'location' | 'rules' | 'faq' | 'booking' | 'whatsapp';
+
 export interface PublicSite {
   property: {
     name: string;
@@ -106,7 +117,7 @@ export interface PublicSite {
     checkInTime?: Sourced & { value: string };
     checkOutTime?: Sourced & { value: string };
   };
-  hero: { eyebrow: string; headline: string; lead: string; image?: ImageAsset; mobileImage?: ImageAsset };
+  hero: { eyebrow: string; headline: string; lead: string; image?: ImageAsset; mobileImage?: ImageAsset; primaryCta?: Cta; secondaryCta?: Cta };
   intro: { title: string; paragraphs: string[]; highlights: string[]; image?: ImageAsset };
   experience: { title: string; lead: string; moments: { title: string; body: string; image?: ImageAsset }[] };
   gallery: GalleryImage[];
@@ -125,8 +136,16 @@ export interface PublicSite {
   recommendations: Recommendation[];
   faq: FaqItem[];
   bookingChannels: BookingChannel[];
-  booking: { maxGuests: number; minNights: number; maxNights: number; maxMonthsAhead: number };
-  contact: { whatsappMessage: string };
+  /** `directRequests: false` = the host turned off the request form (channels and WhatsApp remain). */
+  booking: { maxGuests: number; minNights: number; maxNights: number; maxMonthsAhead: number; directRequests?: boolean };
+  /** `whatsappNumber` (digits) from Lita overrides VITE_WHATSAPP_NUMBER. */
+  contact: { whatsappMessage: string; whatsappNumber?: string };
+  /** Missing key = shown. */
+  sections?: Partial<Record<SectionKey, boolean>>;
+  /** Host-managed SEO; empty fields fall back to values derived from the content. */
+  seo?: { title?: string; description?: string; image?: ImageAsset };
+  /** `preview: true` = unpublished draft opened from Lita with a signed link. */
+  meta?: { preview: boolean; publishedAt: string | null };
 }
 
 // ── Booking ───────────────────────────────────────────────────────────────
@@ -153,6 +172,8 @@ export interface BookingRequestInput extends StayQuery {
   message?: string;
   /** Guest accepted being contacted about this request. */
   consent: true;
+  /** Honeypot (hidden field humans never fill). */
+  website?: string;
 }
 
 /** A request is always pending: only the host confirms a reservation. */

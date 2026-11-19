@@ -6,6 +6,9 @@ import './hero.css';
 /** Full-bleed photographic hero; art-directed (portrait photo on phones when one is provided). */
 export function Hero({ site, showCapacity }: { site: PublicSite; showCapacity: boolean }) {
   const { hero, property } = site;
+  const primary = hero.primaryCta ?? { label: 'Consultar disponibilidad', href: '#reservar' };
+  const secondary = hero.secondaryCta ?? { label: 'Conocer el alojamiento', href: '#alojamiento' };
+  const external = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
   const image = hero.image;
   const mobile = hero.mobileImage ?? hero.image;
   const facts = showCapacity
@@ -24,6 +27,7 @@ export function Hero({ site, showCapacity }: { site: PublicSite; showCapacity: b
             width={image.width}
             height={image.height}
             alt={image.alt}
+            style={image.focal ? { objectPosition: `${image.focal.x}% ${image.focal.y}%` } : undefined}
             fetchPriority="high"
             decoding="sync"
           />
@@ -37,11 +41,11 @@ export function Hero({ site, showCapacity }: { site: PublicSite; showCapacity: b
         </h1>
         <p className="hero__lead">{hero.lead}</p>
         <div className="hero__actions">
-          <a href="#reservar" className="btn btn--light">
-            Consultar disponibilidad
+          <a href={primary.href} className="btn btn--light" {...external(primary.href)}>
+            {primary.label}
           </a>
-          <a href="#alojamiento" className="btn btn--ghost-light">
-            Conocer el alojamiento
+          <a href={secondary.href} className="btn btn--ghost-light" {...external(secondary.href)}>
+            {secondary.label}
           </a>
         </div>
         {facts.length > 0 && (

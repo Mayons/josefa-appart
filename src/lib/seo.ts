@@ -25,11 +25,13 @@ export function truncate(text: string, max: number) {
 const absolute =(siteUrl: string, path?: string) => (path && siteUrl && path.startsWith('/') ? `${siteUrl}${path}` : path);
 
 export function buildMeta(site: PublicSite, siteUrl: string, showPlaceholders: boolean): SeoMeta {
-  const hero = site.hero.image && (showPlaceholders || site.hero.image.status === 'confirmed') ? site.hero.image : undefined;
+  const usable = (img?: PublicSite['hero']['image']) => (img && (showPlaceholders || img.status === 'confirmed') ? img : undefined);
+  // Values set by the host in Lita win; otherwise they're derived from the content.
+  const hero = usable(site.seo?.image) ?? usable(site.hero.image);
   const largest = hero?.sources[hero.sources.length - 1];
   return {
-    title: `${site.property.name} · ${site.property.tagline}`,
-    description: truncate(`${site.property.description} Reservá directo con los anfitriones o por Airbnb y Booking.com.`, 160),
+    title: site.seo?.title || `${site.property.name} · ${site.property.tagline}`,
+    description: site.seo?.description || truncate(`${site.property.description} Reservá directo con los anfitriones o por Airbnb y Booking.com.`, 160),
     canonical: siteUrl ? `${siteUrl}/` : undefined,
     image: largest ? absolute(siteUrl, largest.url) : undefined,
     imageAlt: hero?.alt,
@@ -100,3 +102,4 @@ export function renderSitemap(siteUrl: string, paths: string[] = ['/']) {
   const urls = paths.map((p) => `  <url><loc>${siteUrl}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
+

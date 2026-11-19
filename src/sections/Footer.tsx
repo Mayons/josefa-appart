@@ -4,7 +4,7 @@ import { Wordmark, type NavItem } from './Header';
 import './footer.css';
 
 export function Footer({ site, nav }: { site: PublicSite; nav: NavItem[] }) {
-  const wa = whatsappLink(site.contact.whatsappMessage);
+  const wa = whatsappLink(site.contact.whatsappMessage, site.contact.whatsappNumber);
   const external = site.bookingChannels.filter((c) => c.kind !== 'direct' && c.url);
   return (
     <footer className="site-footer on-dark">
@@ -26,9 +26,11 @@ export function Footer({ site, nav }: { site: PublicSite; nav: NavItem[] }) {
         <div>
           <h2 className="site-footer__title">Reservas</h2>
           <ul>
-            <li>
-              <a href="#reservar">Reserva directa</a>
-            </li>
+            {site.booking.directRequests !== false && (
+              <li>
+                <a href="#reservar">Reserva directa</a>
+              </li>
+            )}
             {external.map((c) => (
               <li key={c.kind}>
                 <a href={c.url} target="_blank" rel="noopener noreferrer">

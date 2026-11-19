@@ -7,23 +7,25 @@ import { PropertyApiError, type PropertyApi } from './types';
 /**
  * Lita House Keeping provider (public, unauthenticated endpoints only).
  *
- * - Content: `GET /public/properties/:slug/site` (proposed, returns `PublicSite`); while it doesn't
- *   exist, the existing `GET /public/properties/:slug` is mapped instead. Brand copy (hero, intro,
- *   experience) stays the website's own; facts come only from Lita and are treated as confirmed.
- * - Booking: `GET …/availability` and `POST …/booking-requests` (proposed). Until Lita implements
- *   them they answer 404 and the UI falls back to WhatsApp.
+ * - Content: `GET /public/properties/:slug/site` returns the published `PublicSite` (managed in
+ *   Lita → Sitio web). With `previewToken` (a signed, short-lived link from Lita) it returns the
+ *   unpublished draft instead. If the site was never published (404), the older
+ *   `GET /public/properties/:slug` is mapped so the page still shows confirmed facts.
+ * - Booking: `GET …/availability` and `POST …/booking-requests`. A 404 means direct requests are
+ *   switched off in Lita, and the UI falls back to WhatsApp.
  *
  * Contract details: docs/LITA_INTEGRATION.md
  */
-export function createLitaProvider(options: { baseUrl: string; slug: string; fetchImpl?: typeof fetch }): PropertyApi {
-  const { baseUrl, slug } = options;
+export function createLitaProvider(options: { baseUrl: string; slug: string; previewToken?: string; fetchImpl?: typeof fetch }): PropertyApi {
+  const { baseUrl, slug, previewToken } = options;
   const doFetch = options.fetchImpl ?? ((...a: Parameters<typeof fetch>) => fetch(...a));
   const base = `${baseUrl}/public/properties/${encodeURIComponent(slug)}`;
 
-  async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  async function request<T>(path: string, init?: RequestInit & { extraHeaders?: Record<string, string> }): Promise<T> {
     let res: Response;
+    const { extraHeaders, ...rest } = init ?? {};
     try {
-      res = await doFetch(`${base}${path}`, { ...init, headers: { Accept: 'application/json', ...(init?.body ? { 'Content-Type': 'application/json' } : {}) } });
+      res = await doFetch(`${base}${path}`, { ...rest, headers: { Accept: 'application/json', ...(rest.body ? { 'Content-Type': 'application/json' } : {}), ...extraHeaders } });
     } catch {
       throw new PropertyApiError('network', 'Network error');
     }
@@ -42,6 +44,8 @@ export function createLitaProvider(options: { baseUrl: string; slug: string; fet
     name: 'lita',
 
     async getSite() {
+      // An expired or invalid preview link must never silently show other content.
+      if (previewToken) return request<PublicSite>(`/site?preview=${encodeURIComponent(previewToken)}`);
       try {
         return await request<PublicSite>('/site');
       } catch (e) {
@@ -55,8 +59,12 @@ export function createLitaProvider(options: { baseUrl: string; slug: string; fet
       return request<AvailabilityResult>(`/availability?${params}`);
     },
 
-    createBookingRequest(input: BookingRequestInput) {
-      return request<BookingRequestResult>('/booking-requests', { method: 'POST', body: JSON.stringify(input) });
+    createBookingRequest(input: BookingRequestInput, opts?: { idempotencyKey?: string }) {
+      return request<BookingRequestResult>('/booking-requests', {
+        method: 'POST',
+        body: JSON.stringify(input),
+        extraHeaders: opts?.idempotencyKey ? { 'Idempotency-Key': opts.idempotencyKey } : undefined,
+      });
     },
   };
 }

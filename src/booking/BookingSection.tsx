@@ -62,11 +62,13 @@ export function BookingSection({ site, api }: { site: PublicSite; api: PropertyA
             ))}
           </div>
         </div>
-        <div id="solicitud" className="booking__request">
-          <h3 className="booking__request-title">Solicitud de reserva directa</h3>
-          <p className="booking__request-lead">Consultá tus fechas. Te confirmamos la reserva personalmente.</p>
-          <BookingPanel api={api} site={site} />
-        </div>
+        {site.booking.directRequests !== false && (
+          <div id="solicitud" className="booking__request">
+            <h3 className="booking__request-title">Solicitud de reserva directa</h3>
+            <p className="booking__request-lead">Consultá tus fechas. Te confirmamos la reserva personalmente.</p>
+            <BookingPanel api={api} site={site} />
+          </div>
+        )}
       </div>
     </section>
   );

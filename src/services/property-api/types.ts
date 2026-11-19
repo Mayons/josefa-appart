@@ -5,7 +5,8 @@ export interface PropertyApi {
   readonly name: 'mock' | 'lita';
   getSite(): Promise<PublicSite>;
   checkAvailability(query: StayQuery): Promise<AvailabilityResult>;
-  createBookingRequest(input: BookingRequestInput): Promise<BookingRequestResult>;
+  /** `idempotencyKey`: same key = same request (retries and double submits never create duplicates). */
+  createBookingRequest(input: BookingRequestInput, options?: { idempotencyKey?: string }): Promise<BookingRequestResult>;
 }
 
 export type ApiErrorCode = 'network' | 'not_found' | 'not_supported' | 'validation' | 'rate_limited' | 'server';

@@ -1,7 +1,10 @@
 import { RefreshCw } from 'lucide-react';
+import { useEffect } from 'react';
 import { BookingSection } from './booking/BookingSection';
 import { config } from './config/env';
-import { showCapacity, showLocation } from './lib/visibility';
+import { applyHeadMeta } from './lib/head';
+import { buildMeta } from './lib/seo';
+import { sectionOn, showBooking, showCapacity, showLocation } from './lib/visibility';
 import { propertyApi, type PropertyApi } from './services/property-api';
 import { Amenities } from './sections/Amenities';
 import { Experience } from './sections/Experience';
@@ -25,8 +28,19 @@ function PreviewBanner({ source }: { source: PropertyApi['name'] }) {
   );
 }
 
+/** Draft opened from Lita's "Vista previa": never what visitors see until it's published. */
+function DraftBanner() {
+  return <p className="preview-banner">Vista previa del borrador: estos cambios todavía no están publicados.</p>;
+}
+
 export default function App({ api = propertyApi, showPlaceholders = config.showPlaceholders }: { api?: PropertyApi; showPlaceholders?: boolean }) {
   const state = useSiteLoader(api, showPlaceholders);
+  const site = state.status === 'ready' ? state.site : null;
+
+  // Content from Lita can change without a rebuild: keep the title and meta tags current.
+  useEffect(() => {
+    if (site && api.name === 'lita') applyHeadMeta(document, buildMeta(site, config.siteUrl, showPlaceholders), Boolean(site.meta?.preview));
+  }, [site, api.name, showPlaceholders]);
 
   if (state.status === 'loading') {
     return (
@@ -54,14 +68,16 @@ export default function App({ api = propertyApi, showPlaceholders = config.showP
     );
   }
 
-  const { site } = state;
-  const hasLocation = showLocation(site, showPlaceholders);
+  const { site: ready } = state;
+  const hasLocation = showLocation(ready, showPlaceholders);
+  const hasBooking = showBooking(ready);
+  const draft = Boolean(ready.meta?.preview);
   const rendered: Record<string, boolean> = {
     '#alojamiento': true,
-    '#galeria': site.gallery.length > 0,
-    '#servicios': site.services.length > 0,
+    '#galeria': ready.gallery.length > 0,
+    '#servicios': ready.services.length > 0,
     '#ubicacion': hasLocation,
-    '#preguntas': site.faq.length > 0,
+    '#preguntas': ready.faq.length > 0,
   };
   const nav = NAV.filter((n) => rendered[n.href]);
   return (
@@ -69,22 +85,22 @@ export default function App({ api = propertyApi, showPlaceholders = config.showP
       <a className="skip-link" href="#contenido">
         Saltar al contenido
       </a>
-      <Header name={site.property.name} nav={nav} banner={showPlaceholders ? <PreviewBanner source={api.name} /> : undefined} />
+      <Header name={ready.property.name} nav={nav} banner={draft ? <DraftBanner /> : showPlaceholders ? <PreviewBanner source={api.name} /> : undefined} />
       <main id="contenido">
-        <Hero site={site} showCapacity={showCapacity(site, showPlaceholders)} />
-        <Intro site={site} />
-        <Gallery images={site.gallery} />
-        <Amenities amenities={site.amenities} />
-        <Experience experience={site.experience} />
-        <Services services={site.services} />
-        {hasLocation && <Location location={site.location} recommendations={site.recommendations} />}
-        <Rules rules={site.rules} />
-        <Faq items={site.faq} />
-        <BookingSection site={site} api={api} />
-        <WhatsAppBand message={site.contact.whatsappMessage} preview={showPlaceholders} />
+        <Hero site={ready} showCapacity={showCapacity(ready, showPlaceholders)} />
+        <Intro site={ready} />
+        <Gallery images={ready.gallery} />
+        <Amenities amenities={ready.amenities} />
+        {ready.experience.moments.length > 0 && <Experience experience={ready.experience} />}
+        <Services services={ready.services} />
+        {hasLocation && <Location location={ready.location} recommendations={ready.recommendations} />}
+        <Rules rules={ready.rules} />
+        <Faq items={ready.faq} />
+        {hasBooking && <BookingSection site={ready} api={api} />}
+        {sectionOn(ready, 'whatsapp') && <WhatsAppBand message={ready.contact.whatsappMessage} number={ready.contact.whatsappNumber} preview={showPlaceholders} />}
       </main>
-      <Footer site={site} nav={nav} />
-      <WhatsAppFloat message={site.contact.whatsappMessage} />
+      <Footer site={ready} nav={nav} />
+      <WhatsAppFloat message={ready.contact.whatsappMessage} number={ready.contact.whatsappNumber} />
     </>
   );
 }

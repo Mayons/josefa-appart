@@ -22,6 +22,7 @@ export function Picture({ image, sizes, className, priority = false, decorative 
       width={image.width}
       height={image.height}
       alt={decorative ? '' : image.alt}
+      style={image.focal ? { objectPosition: `${image.focal.x}% ${image.focal.y}%` } : undefined}
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
       fetchPriority={priority ? 'high' : 'auto'}

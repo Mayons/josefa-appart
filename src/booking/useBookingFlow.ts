@@ -1,4 +1,4 @@
-import { useCallback, useReducer } from 'react';
+import { useCallback, useReducer, useRef } from 'react';
 import type { AvailabilityResult, BookingRequestInput, BookingRequestResult, PublicSite, StayQuery } from '../domain/types';
 import { validateStay, type StayError } from '../lib/dates';
 import { describeError, PropertyApiError, type PropertyApi } from '../services/property-api';
@@ -52,8 +52,15 @@ export function bookingReducer(state: BookingState, action: Action): BookingStat
   }
 }
 
+/** Random key per request attempt; reused when the same request is retried (network error, double tap). */
+function newKey() {
+  return typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
 export function useBookingFlow(api: PropertyApi, rules: PublicSite['booking']) {
   const [state, dispatch] = useReducer(bookingReducer, { step: 'search', errors: [] });
+  const attempt = useRef<{ fingerprint: string; key: string } | null>(null);
+  const inFlight = useRef(false);
 
   const check = useCallback(
     async (query: Partial<StayQuery>) => {
@@ -73,12 +80,18 @@ export function useBookingFlow(api: PropertyApi, rules: PublicSite['booking']) {
 
   const submit = useCallback(
     async (input: BookingRequestInput) => {
+      if (inFlight.current) return; // a second tap while sending never creates a second request
+      inFlight.current = true;
+      const fingerprint = JSON.stringify(input);
+      if (attempt.current?.fingerprint !== fingerprint) attempt.current = { fingerprint, key: newKey() };
       dispatch({ type: 'submitting' });
       try {
-        dispatch({ type: 'sent', result: await api.createBookingRequest(input) });
+        dispatch({ type: 'sent', result: await api.createBookingRequest(input, { idempotencyKey: attempt.current.key }) });
       } catch (e) {
         if (e instanceof PropertyApiError && e.code === 'not_supported') dispatch({ type: 'failed', message: describeError(e), fallback: true });
         else dispatch({ type: 'submit_failed', error: describeError(e) });
+      } finally {
+        inFlight.current = false;
       }
     },
     [api],

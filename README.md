@@ -36,7 +36,7 @@ npm run dev          # http://localhost:5190 (vista previa con contenido de ejem
 | `VITE_PROPERTY_API` | `mock` (contenido local + reserva simulada) o `lita` |
 | `VITE_LITA_API_URL` | Base de la API de Lita (`https://…/api`), solo con `lita` |
 | `VITE_PROPERTY_SLUG` | Slug de la propiedad en Lita (`josefa`) |
-| `VITE_WHATSAPP_NUMBER` | Número internacional, solo dígitos. Vacío = sin botones de WhatsApp |
+| `VITE_WHATSAPP_NUMBER` | Número internacional, solo dígitos. Vacío = sin botones de WhatsApp. Con `lita`, el número cargado en Lita tiene prioridad |
 | `VITE_SHOW_PLACEHOLDERS` | Mostrar contenido «Por confirmar» y fotos de ejemplo (con distintivo). Por defecto `true` en dev, `false` en build |
 
 Todo es público (va en el bundle): nunca poner secretos.
@@ -49,8 +49,8 @@ Cada dato de la propiedad tiene `status: 'confirmed' | 'placeholder'`. Hoy casi 
 **un build de producción los oculta** (y oculta secciones enteras si quedan vacías). Para una vista previa
 privada: `VITE_SHOW_PLACEHOLDERS=true npm run build` (queda `noindex`).
 
-Para cargar contenido real mientras no exista el CMS en Lita: editar `src/content/josefa.ts`, cambiar `status` a
-`confirmed` y reemplazar las fotos en `public/images/` (800 y 1600 px en el lado largo, WebP).
+El contenido real se administra en **Lita → Sitio web** (borrador, vista previa y publicación) y la web lo lee con
+`VITE_PROPERTY_API=lita`. `src/content/josefa.ts` queda como contenido de desarrollo (proveedor `mock`).
 
 ## Estructura
 

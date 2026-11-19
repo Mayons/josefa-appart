@@ -25,6 +25,7 @@ export function BookingPanel({ api, site }: { api: PropertyApi; site: PublicSite
   const fieldError = (f: string) => (state.step === 'search' ? state.errors.find((e) => e.field === f)?.message : undefined);
   const whatsapp = whatsappLink(
     q.checkIn && q.checkOut ? `${site.contact.whatsappMessage} Fechas: ${q.checkIn} a ${q.checkOut}, ${q.guests} huéspedes.` : site.contact.whatsappMessage,
+    site.contact.whatsappNumber,
   );
 
   const update = (patch: Partial<StayQuery>) => {

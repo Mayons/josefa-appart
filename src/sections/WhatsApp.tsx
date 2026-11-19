@@ -13,8 +13,8 @@ export function WhatsAppGlyph({ size = 20 }: { size?: number }) {
 }
 
 /** Without a configured number the band only appears in previews, clearly marked and inert. */
-export function WhatsAppBand({ message, preview }: { message: string; preview: boolean }) {
-  const href = whatsappLink(message);
+export function WhatsAppBand({ message, number, preview }: { message: string; number?: string; preview: boolean }) {
+  const href = whatsappLink(message, number);
   if (!href && !preview) return null;
   return (
     <section className="section section--sand wa-band" aria-labelledby="wa-title">
@@ -42,8 +42,8 @@ export function WhatsAppBand({ message, preview }: { message: string; preview: b
 }
 
 /** Floating shortcut; appears after the hero so it never competes with the main CTA. */
-export function WhatsAppFloat({ message }: { message: string }) {
-  const href = whatsappLink(message);
+export function WhatsAppFloat({ message, number }: { message: string; number?: string }) {
+  const href = whatsappLink(message, number);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.7);
