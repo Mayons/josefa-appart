@@ -3,7 +3,12 @@ import { whatsappLink } from '../lib/whatsapp';
 import { Wordmark, type NavItem } from './Header';
 import './footer.css';
 
+/** Producto sobre el que corre el sitio y proveedor del software (no dependen del cliente). */
+const PRODUCT_NAME = 'Lita House Keeping';
+const PLATFORM_NAME = 'Lita Cloud';
+
 export function Footer({ site, nav }: { site: PublicSite; nav: NavItem[] }) {
+  const year = new Date().getFullYear();
   const wa = whatsappLink(site.contact.whatsappMessage, site.contact.whatsappNumber);
   const external = site.bookingChannels.filter((c) => c.kind !== 'direct' && c.url);
   return (
@@ -49,8 +54,18 @@ export function Footer({ site, nav }: { site: PublicSite; nav: NavItem[] }) {
         </div>
       </div>
       <div className="container site-footer__base">
-        <p>© {new Date().getFullYear()} {site.property.name}</p>
-        <p>Gestionado con Lita House Keeping</p>
+        {/* El copyright del contenido es del cliente; la leyenda de plataforma es igual en todos los sitios. */}
+        <p>
+          © {year} {site.property.name}. Todos los derechos reservados.
+        </p>
+        <div className="site-footer__platform">
+          <p>
+            Powered by <strong>{PRODUCT_NAME}</strong>
+          </p>
+          <p>
+            Desarrollado por <strong>{PLATFORM_NAME}</strong>
+          </p>
+        </div>
       </div>
     </footer>
   );

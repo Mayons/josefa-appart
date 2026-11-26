@@ -57,8 +57,23 @@
   font-size: var(--fs-xs);
   color: var(--text-on-dark-muted);
 }
+.site-footer__base p {
+  margin: 0;
+}
+.site-footer__platform {
+  display: grid;
+  gap: 0.25rem;
+  text-align: right;
+}
+.site-footer__platform strong {
+  font-weight: 600;
+  color: var(--cream-100);
+}
 
 @media (max-width: 720px) {
+  .site-footer__platform {
+    text-align: left;
+  }
   .site-footer__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
