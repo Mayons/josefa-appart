@@ -11,6 +11,7 @@ export interface NavItem {
 export const NAV: NavItem[] = [
   { href: '#alojamiento', label: 'El alojamiento' },
   { href: '#galeria', label: 'Galería' },
+  { href: '#resenas', label: 'Reseñas' },
   { href: '#servicios', label: 'Servicios' },
   { href: '#ubicacion', label: 'Ubicación' },
   { href: '#preguntas', label: 'Preguntas' },

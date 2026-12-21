@@ -15,6 +15,7 @@ import { Header, NAV } from './sections/Header';
 import { Hero } from './sections/Hero';
 import { Intro } from './sections/Intro';
 import { Location } from './sections/Location';
+import { Reviews } from './sections/Reviews';
 import { Rules } from './sections/Rules';
 import { Services } from './sections/Services';
 import { WhatsAppBand, WhatsAppFloat } from './sections/WhatsApp';
@@ -75,6 +76,7 @@ export default function App({ api = propertyApi, showPlaceholders = config.showP
   const rendered: Record<string, boolean> = {
     '#alojamiento': true,
     '#galeria': ready.gallery.length > 0,
+    '#resenas': (ready.reviews?.count ?? 0) > 0,
     '#servicios': ready.services.length > 0,
     '#ubicacion': hasLocation,
     '#preguntas': ready.faq.length > 0,
@@ -92,6 +94,7 @@ export default function App({ api = propertyApi, showPlaceholders = config.showP
         <Gallery images={ready.gallery} />
         <Amenities amenities={ready.amenities} />
         {ready.experience.moments.length > 0 && <Experience experience={ready.experience} />}
+        <Reviews reviews={ready.reviews} />
         <Services services={ready.services} />
         {hasLocation && <Location location={ready.location} recommendations={ready.recommendations} />}
         <Rules rules={ready.rules} />

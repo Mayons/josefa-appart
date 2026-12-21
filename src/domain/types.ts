@@ -144,8 +144,33 @@ export interface PublicSite {
   sections?: Partial<Record<SectionKey, boolean>>;
   /** Host-managed SEO; empty fields fall back to values derived from the content. */
   seo?: { title?: string; description?: string; image?: ImageAsset };
+  /**
+   * Guest reviews (live from Lita). `count`/`average` include every review from a verified stay except
+   * ones the host excluded as abusive; `items` are only the comments the host chose to show, with the
+   * guest's consent. Absent when there are no reviews or the host hides them.
+   */
+  reviews?: ReviewsSummary;
   /** `preview: true` = unpublished draft opened from Lita with a signed link. */
   meta?: { preview: boolean; publishedAt: string | null };
+}
+
+export interface GuestReview {
+  id: string;
+  rating: number;
+  comment: string;
+  authorName: string;
+  /** `YYYY-MM` of the stay. */
+  stayMonth: string;
+  createdAt: string;
+  hostReply?: string;
+}
+
+export interface ReviewsSummary {
+  count: number;
+  /** One decimal. */
+  average: number;
+  distribution: Record<'1' | '2' | '3' | '4' | '5', number>;
+  items: GuestReview[];
 }
 
 // ── Booking ───────────────────────────────────────────────────────────────

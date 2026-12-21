@@ -67,6 +67,31 @@
   color: rgba(245, 241, 232, 0.88);
 }
 
+.hero__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(245, 241, 232, 0.35);
+  border-radius: 999px;
+  background: rgba(20, 33, 29, 0.35);
+  color: var(--cream-100);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.hero__rating:hover {
+  background: rgba(20, 33, 29, 0.55);
+  border-color: rgba(245, 241, 232, 0.6);
+}
+.hero__rating strong {
+  font-weight: 600;
+}
+.hero__rating-stars {
+  display: inline-flex;
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
