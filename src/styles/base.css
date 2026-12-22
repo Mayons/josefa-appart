@@ -332,3 +332,38 @@ textarea {
     transform: translateY(14px);
   }
 }
+
+/* ── Stars (reviews) ───────────────────────────────────── */
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: -2px;
+}
+.stars__star {
+  position: relative;
+  display: inline-block;
+}
+.stars__star svg {
+  position: absolute;
+  inset: 0;
+}
+.stars__bg {
+  color: var(--line-strong);
+  fill: var(--line-strong);
+}
+.stars__fg {
+  color: var(--star);
+  fill: var(--star);
+}
+.stars__star--half .stars__fg {
+  clip-path: inset(0 50% 0 0);
+}
+.on-dark .stars__bg {
+  color: rgba(245, 241, 232, 0.35);
+  fill: rgba(245, 241, 232, 0.35);
+}
+.on-dark .stars__fg {
+  color: var(--sand-300);
+  fill: var(--sand-300);
+}

@@ -34,6 +34,11 @@ Todos públicos (`@Public()`), con rate limiting y sin datos personales en las r
 `seo` (título, descripción, imagen), `contact.whatsappNumber` (tiene prioridad sobre `VITE_WHATSAPP_NUMBER`),
 `booking.directRequests` (sin formulario: se ocultan el formulario y la opción «Reserva directa»), `meta.preview`.
 
+`reviews` (en vivo, no hace falta publicar): `count` y `average` cuentan todas las reseñas de estadías reales salvo las
+excluidas por abuso; `items` son solo los comentarios que el anfitrión eligió mostrar, con permiso del huésped. Sin
+reseñas, o si el anfitrión las oculta, el campo no viene: no se muestran ni la insignia del hero, ni la sección
+`#resenas`, ni el enlace del menú. Detalle en `lita-house-keeping/docs/REVIEWS.md`.
+
 ## 4. SEO
 
 En tiempo de ejecución la web actualiza `<title>` y las meta tags con lo publicado en Lita. En el build

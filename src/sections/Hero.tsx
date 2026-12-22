@@ -1,11 +1,12 @@
 import { ArrowDown } from 'lucide-react';
 import { PlaceholderTag } from '../components/PlaceholderTag';
+import { formatRating, reviewsLabel, Stars } from '../components/Stars';
 import type { PublicSite } from '../domain/types';
 import './hero.css';
 
 /** Full-bleed photographic hero; art-directed (portrait photo on phones when one is provided). */
 export function Hero({ site, showCapacity }: { site: PublicSite; showCapacity: boolean }) {
-  const { hero, property } = site;
+  const { hero, property, reviews } = site;
   const primary = hero.primaryCta ?? { label: 'Consultar disponibilidad', href: '#reservar' };
   const secondary = hero.secondaryCta ?? { label: 'Conocer el alojamiento', href: '#alojamiento' };
   const external = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
@@ -40,6 +41,14 @@ export function Hero({ site, showCapacity }: { site: PublicSite; showCapacity: b
           {hero.headline}
         </h1>
         <p className="hero__lead">{hero.lead}</p>
+        {reviews && reviews.count > 0 && (
+          <a href="#resenas" className="hero__rating" aria-label={`Calificación ${formatRating(reviews.average)} de 5 según ${reviewsLabel(reviews.count)}. Ver reseñas`}>
+            <span aria-hidden="true" className="hero__rating-stars"><Stars value={reviews.average} size={16} /></span>
+            <span aria-hidden="true">
+              <strong>{formatRating(reviews.average)}</strong> · {reviewsLabel(reviews.count)}
+            </span>
+          </a>
+        )}
         <div className="hero__actions">
           <a href={primary.href} className="btn btn--light" {...external(primary.href)}>
             {primary.label}

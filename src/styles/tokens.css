@@ -11,6 +11,7 @@
   --ink-soft: #4b5a53; /* secondary text (≈ 6.6:1 on cream) */
   --sand-700: #8a6f4b; /* accent text on light (≈ 4.6:1 on cream) */
   --whatsapp: #1f7a4d; /* darker than brand green for 4.5:1 with white text */
+  --star: #a97a1f; /* review stars: gold from warm sand, ≥ 3:1 on white and cream */
 
   /* Semantic */
   --bg: var(--cream-100);
